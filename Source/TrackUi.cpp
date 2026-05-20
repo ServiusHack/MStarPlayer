@@ -193,16 +193,19 @@ void TrackUi::buttonClicked(juce::Button* button)
             false,
             [this]()
             {
-                const bool alertResult = juce::AlertWindow::showOkCancelBox(juce::AlertWindow::QuestionIcon,
-                    TRANS("Confirm"),
-                    TRANS("Do you really want to remove the audio file from this track?"),
-                    TRANS("Yes"),
-                    TRANS("No"),
-                    this,
-                    nullptr);
-
-                if (alertResult)
-                    m_track.unloadFile();
+                m_scopedMessageBox = juce::AlertWindow::showScopedAsync(
+                    juce::MessageBoxOptions()
+                        .withIconType(juce::AlertWindow::QuestionIcon)
+                        .withTitle(TRANS("Confirm"))
+                        .withMessage(TRANS("Do you really want to remove the audio file from this track?"))
+                        .withButton(TRANS("Yes"), 1)
+                        .withButton(TRANS("No"), 2)
+                        .withAssociatedComponent(this),
+                    [this](int result)
+                    {
+                        if (result == 1)
+                            m_track.unloadFile();
+                    });
             });
         m.addSeparator();
         m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(m_editButton));

@@ -54,7 +54,7 @@ jobs:
         submodules: 'true'
 
     - name: Install dependencies
-      run: sudo apt-get update && sudo apt-get install -y xorg-dev libasound2-dev
+      run: sudo apt-get update && sudo apt-get install -y xorg-dev libasound2-dev libegl-dev
 
     - name: Configure CMake
       run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}

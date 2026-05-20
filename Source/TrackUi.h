@@ -73,6 +73,8 @@ private:
 
     std::optional<juce::FileChooser> m_currentFileChooser;
 
+    juce::ScopedMessageBox m_scopedMessageBox;
+
     // Button::Listener
 public:
     void buttonClicked(juce::Button* button);

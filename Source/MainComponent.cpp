@@ -577,9 +577,9 @@ void MainContentComponent::askSaveProject(ContinueCallback callback)
                                      .withIconType(juce::AlertWindow::QuestionIcon)
                                      .withTitle(TRANS("Save project?"))
                                      .withMessage(TRANS("Do you want to save the current project?"))
-                                     .withButton(TRANS("Yes"))
-                                     .withButton(TRANS("No"))
-                                     .withButton(TRANS("Cancel"))
+                                     .withButton(TRANS("Yes"), 1)
+                                     .withButton(TRANS("No"), 2)
+                                     .withButton(TRANS("Cancel"), 0)
                                      .withAssociatedComponent(this),
         [this, callback](int result)
         {
