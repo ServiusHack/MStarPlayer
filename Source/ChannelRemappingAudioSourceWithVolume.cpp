@@ -104,7 +104,7 @@ void ChannelRemappingAudioSourceWithVolume::getNextAudioBlock(const juce::AudioS
         }
     }
 
-    for (int i = 0; i < m_volumes.size(); ++i)
+    for (int i = 0; i < std::min(m_volumes.size(), numChans); ++i)
     {
         if (i == m_soloLeftChannel || i == m_soloRightChannel)
             continue;
