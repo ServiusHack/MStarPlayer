@@ -535,6 +535,7 @@ void MainContentComponent::uncheckedNewProject()
     getParentComponent()->setName("M*Player");
     m_multiDocumentPanel->closeAllDocuments(true);
     m_projectModified = false;
+    m_projectFile = juce::File();
 }
 
 void MainContentComponent::openProject(juce::File projectFile)

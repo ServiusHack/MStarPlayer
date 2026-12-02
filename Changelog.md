@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Actually call `mstarPlayerVolumeChanged` for plugins.
 * Crash when loading a project with audio configuration that can't be applied.
 * Small jingle player remains controlable.
+* Previous project is no longer overwritten when saving a new project.
 
 ## [1.3.0] - 2026-02-07
 
